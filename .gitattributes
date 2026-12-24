@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.webp binary
+
+
+theme/assets/chapter-paper.js linguist-generated=true -whitespace

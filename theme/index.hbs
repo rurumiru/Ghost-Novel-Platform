@@ -1,0 +1,20 @@
+{{!< default}}
+<div id="home"></div>
+<div hidden id="data">
+{{#get "posts" filter="tag:hash-book" include="tags" limit="50"}}
+{{#foreach posts}}{{> entry}}{{/foreach}}
+{{/get}}
+{{#get "posts" filter="tag:hash-chapter" include="tags" limit="50"}}
+{{#foreach posts}}{{> entry chapter=true}}{{/foreach}}
+{{/get}}
+</div>
+
+
+
+<div hidden id="native-posts">
+{{#get "posts" filter="tag:-[hash-chapter,hash-book]" include="tags,authors" limit="100"}}
+{{#foreach posts}}
+<div data-id="{{id}}" data-link="{{url}}" data-item="{{title}}" data-body="{{excerpt words="40"}}" data-name="{{primary_author.name}}" data-at="{{date published_at format="x"}}" data-image="{{img_url feature_image}}" data-kind="{{#has tag="#news"}}news{{else}}{{#has tag="#guide"}}guide{{else}}blog{{/has}}{{/has}}"></div>
+{{/foreach}}
+{{/get}}
+</div>

@@ -1,0 +1,89 @@
+name: ghost-novels
+x-ghost: &ghost ghost@sha256:dcde808eec117c9780bd6eb50152016088e78d02e113fbf5d5b75075b76e2555
+services:
+  db:
+    image: mysql@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    restart: unless-stopped
+    command: ["--innodb-buffer-pool-size=128M", "--performance-schema=OFF", "--max-connections=60","--group-concat-max-len=65535"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT:?}
+      MYSQL_DATABASE: ghost
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${DB_APP:?}
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  inbox:
+    image: axllent/mailpit@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    restart: unless-stopped
+    environment:
+      MP_UI_AUTH_FILE: /run/mailpit-auth
+      MP_MAX_MESSAGES: 100
+      MP_MAX_AGE: 24h
+    volumes:
+      - ./mailpit-auth:/run/mailpit-auth:ro
+    ports:
+      - "127.0.0.1:18025:8025"
+  ghost:
+    image: *ghost
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      inbox:
+        condition: service_started
+    ports:
+      - "127.0.0.1:12368:2368"
+    environment:
+      NODE_ENV: production
+      url: https://${DOMAIN:?}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ghost
+      database__connection__password: ${DB_APP}
+      database__connection__database: ghost
+      mail__transport: SMTP
+      mail__options__host: inbox
+      mail__options__port: 1025
+      mail__options__secure: "false"
+      mail__from: "Ghost Novels <noreply@${DOMAIN}>"
+      portal__url: https://${DOMAIN}/assets/ghost/portal.min.js
+      sodoSearch__url: https://${DOMAIN}/assets/ghost/sodo-search.min.js
+      sodoSearch__styles: https://${DOMAIN}/assets/ghost/main.css
+      comments__url: https://${DOMAIN}/assets/ghost/comments-ui.min.js
+      sendWelcomeEmail: "false"
+      privacy__useUpdateCheck: "false"
+    volumes:
+      - content:/var/lib/ghost/content
+  api:
+    build:
+      context: ./api
+      args:
+        GHOST_IMAGE: *ghost
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "1000:1000"
+    environment:
+      NODE_ENV: production
+      GN_DATA: /data
+      GN_MYSQL_HOST: db
+      GN_MYSQL_USER: novels_read
+      GN_MYSQL_PASSWORD: ${DB_READ:?}
+      GN_MYSQL_DATABASE: ghost
+      GN_GHOST_ROOT: /var/lib/ghost/current
+      GN_ORIGIN: https://${DOMAIN}
+      GN_INBOX_ONLY: "1"
+      GN_DOCKER: "1"
+    volumes:
+      - ./api/data:/data
+    ports:
+      - "127.0.0.1:12373:2373"
+volumes:
+  content:
+  mysql:

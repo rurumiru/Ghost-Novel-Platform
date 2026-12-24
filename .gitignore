@@ -1,0 +1,17 @@
+node_modules/
+.env*
+*.local.*
+*.session
+*.db*
+*.pid
+*.log
+*.pem
+*.key
+private/
+db-init/
+mailpit-auth
+mailpit-password
+shots/
+tunnel-shots/
+*.zip
+!dist/*.zip

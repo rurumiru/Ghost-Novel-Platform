@@ -1,0 +1,14 @@
+{
+  "name": "er-novels",
+  "version": "2.0.0", "keywords":["ghost-theme"],
+  "author": {
+    "name": "ER",
+    "email": "editor@example.com"
+  },
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "config": {
+    "posts_per_page": 24, "card_assets":true
+  }
+}

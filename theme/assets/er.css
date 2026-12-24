@@ -1,0 +1,168 @@
+#erbar {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  overflow: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+#er-account {
+  margin-left: auto;
+  font-weight: 650;
+  color: var(--brand);
+}
+#ertoast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--elev-3);
+  padding: 14px 22px;
+  z-index: 10;
+  border-radius: var(--radius-lg);
+  max-width: 90%;
+}
+.erbox,
+.erdesk aside,
+.erchat aside {
+  padding: 22px;
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin: 14px 0;
+  min-width: 0;
+  font: 16px/1.55 var(--font-sans);
+}
+.erbox h3 {
+  margin: 0 0 16px;
+}
+.erbox a,
+.erform a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.ercols,
+.erdesk,
+.erchat {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.erdesk,
+.erchat {
+  grid-template-columns: minmax(245px, 30%) minmax(0, 1fr);
+  align-items: start;
+}
+.erdesk aside {
+  position: sticky;
+  top: 10px;
+  max-height: 95vh;
+  overflow: auto;
+}
+.erform,
+.erdesk label,
+.erform label,
+.erchat aside {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.erform {
+  margin: 14px 0;
+}
+.erform input:not([type="checkbox"]),
+.erform textarea,
+.erform select,
+.erdesk select,
+.erchat select {
+  width: 100%;
+  min-width: 0;
+}
+.erform button {
+  justify-self: start;
+}
+.erbox button,
+.erdesk button {
+  margin: 3px;
+}
+.erdesk details,
+.erbox details {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.erline {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.erline b {
+  white-space: nowrap;
+}
+.variant,
+.bubble {
+  background: var(--secondary);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin: 12px 0;
+}
+.best {
+  border-left: 4px solid var(--brand);
+}
+#thread {
+  max-height: 52vh;
+  overflow: auto;
+}
+.bubble,
+.preserve {
+  white-space: pre-wrap;
+}
+.bubble {
+  width: fit-content;
+  max-width: 85%;
+}
+.bubble.out {
+  margin-left: auto;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.out small {
+  color: inherit;
+  opacity: 0.8;
+}
+@media (max-width: 740px) {
+  .ercols,
+  .erdesk,
+  .erchat {
+    display: block;
+  }
+  .erdesk aside {
+    position: static;
+    max-height: none;
+  }
+  .erbox,
+  .erdesk aside,
+  .erchat aside {
+    padding: 14px;
+  }
+  #erbar {
+    gap: 6px 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  #er-account {
+    order: -1;
+    margin-left: 0;
+  }
+}

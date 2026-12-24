@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<link rel="icon" href="{{asset "ghost-red.png"}}">
+<link rel="stylesheet" href="{{asset "base.css"}}">
+<link rel="stylesheet" href="{{asset "site.css"}}">
+<link rel="stylesheet" href="{{asset "er.css"}}">
+<link rel="stylesheet" href="{{asset "gn.css"}}">
+<link rel="stylesheet" href="{{asset "workshop.css"}}">
+<link rel="stylesheet" href="{{asset "account.css"}}">
+<script src="{{asset "account.js"}}" defer></script>
+<link rel="stylesheet" href="{{asset "pages.css"}}">
+<script src="{{asset "pages.js"}}" defer></script>
+<script src="{{asset "book-editor.js"}}" defer></script>
+<script src="{{asset "chapter-editor.js"}}" defer></script>
+<script src="{{asset "workshop.js"}}" defer></script>
+<script src="{{asset "gn.js"}}" defer></script>
+<script src="{{asset "er.js"}}" defer></script>
+<script src="{{asset "colors.js"}}"></script>
+<script src="{{asset "site.js"}}" defer></script>
+{{ghost_head}}
+</head><body data-paper="{{asset "chapter-paper.js"}}" class="{{body_class}}" data-member="{{#if @member}}yes{{else}}no{{/if}}" data-content-key="{{content_api_key}}">
+<header><nav class="wrap">
+<a href="/" class="logo"><img alt="" src="{{asset "ghost-red.png"}}"><img alt="" src="{{asset "ghost-lilac.png"}}"><strong>Ghost <em>Novels</em></strong></a>
+<div class="mainlinks"><a href="/#catalog">Каталог</a><a href="/#library">Библиотека</a></div>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="query" placeholder="Название или автор" type="search" aria-label="Поиск"><span id="results" hidden></span></label>
+<button id="menu" aria-controls="erbar" aria-expanded="false">Меню</button>
+<button id="prefs" aria-label="Оформление">◐</button>
+<a class="write" hidden href="/#studio">＋ Публикация</a>
+<a class="account" href="#/portal/{{#if @member}}account{{else}}signin{{/if}}">{{#if @member}}Профиль{{else}}Войти{{/if}}</a>
+</nav><div class="wrap" id="erbar"><a href="/#blogs" id="journal">Блоги</a><a href="/#authors">Авторы</a><a hidden id="er-team" href="/#team">Переводы</a><a href="/#community">Сообщество</a><a href="/#rating">Рейтинг</a><a hidden id="er-mail" href="/#messages">Сообщения</a><a hidden id="er-account" href="/#cabinet">Кошелёк</a><a href="/#manage" hidden id="manage">Управление</a><a hidden id="dev" href="/#dev">DEV</a></div></header>
+<div role="status" hidden id="ertoast"></div>
+<dialog id="settings"><form method="dialog"><button class="close">×</button></form><h3>Оформление</h3><div id="options"></div></dialog>
+<main class="wrap">{{{body}}}</main>
+<footer class="wrap">Ghost Novels · Новеллы и ранобэ <a href="/#blogs">Блоги</a><a href="/ghost/">Редакция Ghost ↗</a></footer>
+{{ghost_foot}}
+</body></html>

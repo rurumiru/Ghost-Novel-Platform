@@ -1,0 +1,16 @@
+{{!< default}}
+{{#post}}
+<div hidden id="data" data-current="{{id}}">
+{{#if primary_tag}}
+{{#get "posts" filter="primary_tag:{{primary_tag.slug}}+tag:hash-book" include="tags" limit="1"}}{{#foreach posts}}{{> entry}}{{/foreach}}{{/get}}
+{{#get "posts" filter="primary_tag:{{primary_tag.slug}}+tag:hash-chapter" include="tags" limit="50"}}{{#foreach posts}}{{> entry chapter=true}}{{/foreach}}{{/get}}
+{{/if}}
+</div>
+<article class="{{post_class}}">
+<div id="intro"><h1>{{title}}</h1></div>
+<div id="text" class="gh-content">{{content}}</div>
+<div id="after"></div>
+<div id="social"></div>
+</article>
+<section id="discussion" class="comments">{{comments title="Обсуждение"}}</section>
+{{/post}}

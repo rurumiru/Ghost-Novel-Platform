@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@tryghost/comments-ui": "~1.6.0",
+    "@tryghost/portal": "~2.72.0",
+    "@tryghost/sodo-search": "~1.9.0",
+    "mailparser": "^3.15.9",
+    "marked": "^18.4.4",
+    "sanitize-html": "^2.19.0",
+    "smtp-server": "^3.23.1",
+    "yauzl": "^3.4.0"
+  }
+}

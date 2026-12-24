@@ -1,0 +1,9 @@
+{
+  "private":true,"scripts":{"build":"esbuild index.js --bundle --minify --legal-comments=inline --outfile=../theme/assets/chapter-paper.js"},
+  "dependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "dompurify": "3.5.2",
+    "esbuild": "0.27.7"
+  }
+}
